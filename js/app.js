@@ -13,7 +13,6 @@ const state = { budget: DEFAULT_BUDGET, expenses: [] };
 
 async function loadState() {
   state.budget = await db.getSetting('budget', DEFAULT_BUDGET);
-  state.expenses = await db.getAllExpenses();
 }
 
 /* ---------- helpers ---------- */
@@ -41,47 +40,8 @@ function renderHome() {
 }
 
 function renderAdd() {
-  const today = calc.toISODate(new Date());
-  const cat = (c, i) => `
-    <input type="radio" name="category" id="c-${c.id}"
-           value="${c.id}" ${i === 0 ? 'checked' : ''}>
-    <label for="c-${c.id}">${c.emoji}<br>${c.label}</label>`;
-  view.innerHTML = `
-    <section class="card">
-      <h2>Add expense</h2>
-      <form id="addForm" novalidate>
-        <label>Amount (₱)
-          <input class="amount-input" name="amount" type="number"
-                 inputmode="decimal" step="0.01" placeholder="0.00">
-        </label>
-        <fieldset><legend>Category</legend>
-          <div class="cats">${calc.CATEGORIES.map(cat).join('')}</div>
-        </fieldset>
-        <label>Note
-          <input name="note" maxlength="60"
-                 placeholder="e.g. Lunch sa canteen"></label>
-        <label>Date
-          <input name="date" type="date"
-                 value="${today}" max="${today}"></label>
-        <ul class="errors" id="errors"></ul>
-        <button class="btn lime" type="submit">Save expense</button>
-      </form>
-    </section>`;
-  document.getElementById('addForm').onsubmit = saveExpense;
-}
-
-async function saveExpense(ev) {
-  ev.preventDefault();
-  const data = Object.fromEntries(new FormData(ev.target));
-  const errors = calc.validateExpense(data);
-  document.getElementById('errors').innerHTML =
-    errors.map((e) => `<li>${esc(e)}</li>`).join('');
-  if (errors.length) return;            // stay on the form
-
-  await db.addExpense({ ...data, amount: Number(data.amount) });
-  await loadState();
-  toast('Saved! 💸');
-  location.hash = '#/home';
+  view.innerHTML = `<section class="card"><h2>Add expense</h2>
+    <p class="muted">The expense form will go here.</p></section>`;
 }
 
 function renderHistory() {
